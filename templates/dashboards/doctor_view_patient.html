@@ -1,0 +1,183 @@
+{% extends 'doctor_layout.html' %}
+
+{% block content %}
+<style>
+    /* Split View Layout */
+    .split-view {
+        display: grid;
+        grid-template-columns: 1fr 1.2fr;
+        gap: 30px;
+        height: calc(100vh - 160px); /* Adjust based on top-bar height */
+        align-items: stretch;
+    }
+
+    .glass-card {
+        background: rgba(255, 255, 255, 0.03);
+        border: 1px solid var(--border);
+        border-radius: 25px;
+        padding: 30px;
+        display: flex;
+        flex-direction: column;
+    }
+
+    h3 {
+        color: var(--primary);
+        font-size: 1.4rem;
+        margin-top: 0;
+        margin-bottom: 25px;
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+        padding-bottom: 15px;
+    }
+
+    /* Left Panel: Medical Archive */
+    .left-panel {
+        overflow-y: hidden;
+    }
+
+    .report-scroll-area {
+        overflow-y: auto;
+        padding-right: 10px;
+        flex-grow: 1;
+    }
+
+    .mini-report {
+        background: rgba(0, 0, 0, 0.2);
+        border: 1px solid rgba(255, 255, 255, 0.05);
+        border-radius: 15px;
+        padding: 15px;
+        margin-bottom: 20px;
+        transition: 0.3s;
+    }
+
+    .mini-report:hover {
+        border-color: var(--accent);
+        background: rgba(255, 255, 255, 0.05);
+    }
+
+    .mini-report strong {
+        color: white;
+        display: block;
+        margin-bottom: 5px;
+        font-size: 1rem;
+    }
+
+    .mini-report p {
+        color: rgba(255, 255, 255, 0.5);
+        font-size: 0.85rem;
+        margin-bottom: 12px;
+    }
+
+    .report-img-wrapper {
+        border-radius: 10px;
+        overflow: hidden;
+        border: 1px solid rgba(255, 255, 255, 0.1);
+    }
+
+    .report-img-wrapper img {
+        width: 100%;
+        display: block;
+        filter: brightness(0.8);
+        transition: 0.3s;
+    }
+
+    .mini-report:hover img {
+        filter: brightness(1);
+    }
+
+    /* Right Panel: Prescription Console */
+    .input-group {
+        margin-bottom: 25px;
+    }
+
+    .input-group label {
+        display: block;
+        color: rgba(255, 255, 255, 0.6);
+        font-size: 0.85rem;
+        font-weight: 600;
+        margin-bottom: 10px;
+        margin-left: 5px;
+    }
+
+    textarea {
+        width: 100%;
+        background: rgba(0, 0, 0, 0.2);
+        border: 1px solid rgba(255, 255, 255, 0.1);
+        border-radius: 15px;
+        padding: 15px;
+        color: white;
+        font-family: inherit;
+        font-size: 1rem;
+        resize: none;
+        outline: none;
+        transition: 0.3s;
+        box-sizing: border-box;
+    }
+
+    textarea:focus {
+        border-color: var(--primary);
+        background: rgba(255, 255, 255, 0.05);
+        box-shadow: 0 0 15px rgba(241, 196, 15, 0.1);
+    }
+
+    .btn.primary {
+        width: 100%;
+        padding: 18px;
+        font-size: 1rem;
+        margin-top: 10px;
+        background: var(--primary);
+        color: #1a1c20;
+    }
+
+    /* Custom Scrollbar */
+    .report-scroll-area::-webkit-scrollbar { width: 5px; }
+    .report-scroll-area::-webkit-scrollbar-thumb { 
+        background: rgba(255, 255, 255, 0.1); 
+        border-radius: 10px; 
+    }
+
+    @media (max-width: 992px) {
+        .split-view { grid-template-columns: 1fr; height: auto; }
+    }
+</style>
+
+<div class="split-view">
+    <div class="glass-card left-panel">
+        <h3><i class="fas fa-file-medical-alt"></i> Patient Diagnostics</h3>
+        <div class="report-scroll-area">
+            {% for report in reports %}
+            <div class="mini-report">
+                <strong>{{ report.topic }}</strong>
+                <p>{{ report.content[:80] }}...</p>
+                <div class="report-img-wrapper">
+                    <img src="{{ url_for('static', filename='uploads/' + report.image_path) }}" alt="Diagnostic Image">
+                </div>
+            </div>
+            {% else %}
+            <p style="color: rgba(255,255,255,0.3); text-align: center; margin-top: 20px;">No historical reports found.</p>
+            {% endfor %}
+        </div>
+    </div>
+
+    <div class="glass-card right-panel">
+        <h3><i class="fas fa-pen-nib"></i> New Treatment Plan</h3>
+        <form method="POST">
+            <div class="input-group">
+                <label>Medication Details & Dosage</label>
+                <textarea name="medicine" rows="6" placeholder="Example:&#10;Amoxicillin 500mg - 1-0-1 (After Food)&#10;Cough Syrup - 5ml (TID)" required></textarea>
+            </div>
+            
+            <div class="input-group">
+                <label>Physician Notes & Advice</label>
+                <textarea name="notes" rows="4" placeholder="Advised bed rest for 2 days. Increase fluid intake. Follow up if symptoms persist."></textarea>
+            </div>
+            
+            <button type="submit" class="btn primary">
+                <i class="fas fa-paper-plane"></i> Finalize & Send Prescription
+            </button>
+        </form>
+    </div>
+</div>
+{% endblock %}

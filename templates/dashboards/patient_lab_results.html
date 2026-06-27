@@ -1,0 +1,206 @@
+{% extends 'layout.html' %}
+
+{% block content %}
+<style>
+    .view-header {
+        margin-bottom: 35px;
+    }
+
+    .view-header h2 {
+        color: white;
+        font-size: 1.8rem;
+        display: flex;
+        align-items: center;
+        gap: 15px;
+    }
+
+    .view-header h2 i {
+        color: var(--primary);
+    }
+
+    .view-header p {
+        color: rgba(255, 255, 255, 0.6);
+        margin-top: 8px;
+    }
+
+    /* Lab Results Layout */
+    .lab-results-container {
+        display: flex;
+        flex-direction: column;
+        gap: 30px;
+        max-width: 1000px;
+    }
+
+    .lab-result-card {
+        background: rgba(255, 255, 255, 0.03);
+        border: 1px solid rgba(255, 255, 255, 0.1);
+        border-radius: 25px;
+        padding: 30px;
+        position: relative;
+        transition: all 0.3s ease;
+        overflow: hidden;
+    }
+
+    .lab-result-card:hover {
+        background: rgba(255, 255, 255, 0.06);
+        border-color: var(--accent);
+        transform: scale(1.01);
+    }
+
+    .result-badge {
+        position: absolute;
+        top: 0;
+        right: 0;
+        background: var(--primary);
+        color: white;
+        padding: 6px 20px;
+        font-size: 0.7rem;
+        font-weight: 800;
+        text-transform: uppercase;
+        border-radius: 0 0 0 15px;
+        letter-spacing: 1px;
+    }
+
+    /* Main Flex Split */
+    .result-main {
+        display: flex;
+        gap: 30px;
+        align-items: flex-start;
+    }
+
+    .result-text-side {
+        flex: 1;
+    }
+
+    .result-text-side h3 {
+        color: white;
+        font-size: 1.4rem;
+        margin: 0 0 5px 0;
+    }
+
+    .result-date {
+        color: var(--accent);
+        font-size: 0.85rem;
+        font-weight: 600;
+        display: block;
+        margin-bottom: 20px;
+    }
+
+    .result-content {
+        background: rgba(0, 0, 0, 0.2);
+        padding: 20px;
+        border-radius: 15px;
+        color: rgba(255, 255, 255, 0.8);
+        line-height: 1.6;
+        border-left: 3px solid var(--primary);
+    }
+
+    /* Image Side Styling */
+    .result-image-side {
+        width: 280px;
+    }
+
+    .result-image-side a {
+        display: block;
+        position: relative;
+        border-radius: 15px;
+        overflow: hidden;
+        border: 1px solid rgba(255, 255, 255, 0.1);
+        transition: 0.3s;
+    }
+
+    .result-image-side img {
+        width: 100%;
+        height: 180px;
+        object-fit: cover;
+        display: block;
+        filter: brightness(0.8);
+        transition: 0.3s;
+    }
+
+    .zoom-hint {
+        position: absolute;
+        bottom: 0;
+        left: 0;
+        right: 0;
+        background: rgba(0, 184, 148, 0.8);
+        color: white;
+        font-size: 0.75rem;
+        padding: 8px;
+        text-align: center;
+        backdrop-filter: blur(5px);
+        transform: translateY(100%);
+        transition: 0.3s;
+    }
+
+    .result-image-side a:hover img {
+        filter: brightness(1);
+        transform: scale(1.05);
+    }
+
+    .result-image-side a:hover .zoom-hint {
+        transform: translateY(0);
+    }
+
+    /* Empty State */
+    .empty-state {
+        text-align: center;
+        padding: 80px;
+        color: rgba(255, 255, 255, 0.3);
+        border: 2px dashed rgba(255, 255, 255, 0.1);
+    }
+
+    .empty-state i {
+        font-size: 3.5rem;
+        margin-bottom: 20px;
+        color: var(--accent);
+        opacity: 0.5;
+    }
+
+    @media (max-width: 850px) {
+        .result-main { flex-direction: column; }
+        .result-image-side { width: 100%; }
+        .result-image-side img { height: 250px; }
+    }
+</style>
+
+<div class="view-header">
+    <h2><i class="fas fa-microscope"></i> Diagnostic Center</h2>
+    <p>Official laboratory findings, pathology reports, and clinical imaging scans.</p>
+</div>
+
+<div class="lab-results-container">
+    {% for report in reports %}
+    <div class="glass-card lab-result-card">
+        <div class="result-badge">Verified Report</div>
+        
+        <div class="result-main">
+            <div class="result-text-side">
+                <h3>{{ report.topic }}</h3>
+                <span class="result-date">
+                    <i class="far fa-calendar-check"></i> Analysis Date: {{ report.created_at.strftime('%d %B, %Y') }}
+                </span>
+                
+                <div class="result-content">
+                    <p>{{ report.content.replace('Lab Report: ', '') }}</p>
+                </div>
+            </div>
+
+            <div class="result-image-side">
+                <a href="{{ url_for('static', filename='uploads/' + report.image_path) }}" target="_blank" title="View Full Scan">
+                    <img src="{{ url_for('static', filename='uploads/' + report.image_path) }}" alt="Lab Scan Result">
+                    <span class="zoom-hint">
+                        <i class="fas fa-expand-alt"></i> View Full Resolution
+                    </span>
+                </a>
+            </div>
+        </div>
+    </div>
+    {% else %}
+    <div class="glass-card empty-state">
+        <i class="fas fa-vial"></i>
+        <p>No laboratory reports have been generated for your profile yet.</p>
+    </div>
+    {% endfor %}
+</div>
+{% endblock %}

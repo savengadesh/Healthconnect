@@ -1,0 +1,219 @@
+{% extends 'layout.html' %}
+
+{% block content %}
+<style>
+    .form-container {
+        max-width: 750px;
+        margin: 20px auto;
+        padding: 40px;
+        background: rgba(255, 255, 255, 0.03);
+        border: 1px solid rgba(255, 255, 255, 0.1);
+        border-radius: 30px;
+    }
+
+    .form-container h2 {
+        color: var(--primary);
+        font-size: 1.8rem;
+        margin-bottom: 30px;
+        display: flex;
+        align-items: center;
+        gap: 15px;
+    }
+
+    .report-form {
+        display: flex;
+        flex-direction: column;
+        gap: 25px;
+    }
+
+    .input-group {
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+    }
+
+    .input-group label {
+        font-size: 0.9rem;
+        font-weight: 600;
+        color: rgba(255, 255, 255, 0.8);
+        margin-left: 5px;
+    }
+
+    /* Input & Textarea Styling */
+    input[type="text"], 
+    textarea {
+        background: rgba(255, 255, 255, 0.05);
+        border: 1px solid rgba(255, 255, 255, 0.1);
+        border-radius: 12px;
+        padding: 15px;
+        color: white;
+        font-size: 1rem;
+        outline: none;
+        transition: all 0.3s ease;
+    }
+
+    input[type="text"]:focus, 
+    textarea:focus {
+        border-color: var(--primary);
+        background: rgba(255, 255, 255, 0.1);
+        box-shadow: 0 0 15px rgba(0, 184, 148, 0.2);
+    }
+
+    /* Image Preview Styling */
+    .current-image-preview {
+        width: 100%;
+        height: 200px;
+        background-size: cover;
+        background-position: center;
+        border-radius: 15px;
+        border: 1px solid rgba(255, 255, 255, 0.2);
+        position: relative;
+        display: flex;
+        align-items: flex-end;
+    }
+
+    .preview-badge {
+        background: rgba(0, 0, 0, 0.6);
+        color: white;
+        font-size: 0.75rem;
+        padding: 5px 12px;
+        border-radius: 0 10px 0 0;
+        backdrop-filter: blur(5px);
+    }
+
+    /* Custom File Upload Styling */
+    .file-upload-wrapper {
+        position: relative;
+        width: 100%;
+        height: 80px;
+        border: 2px dashed rgba(255, 255, 255, 0.2);
+        border-radius: 15px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        cursor: pointer;
+        transition: 0.3s;
+    }
+
+    .file-upload-wrapper:hover {
+        border-color: var(--accent);
+        background: rgba(9, 132, 227, 0.05);
+    }
+
+    .file-upload-wrapper input[type="file"] {
+        position: absolute;
+        width: 100%;
+        height: 100%;
+        opacity: 0;
+        cursor: pointer;
+        z-index: 2;
+    }
+
+    .custom-file-label {
+        text-align: center;
+        color: rgba(255, 255, 255, 0.5);
+        font-size: 0.9rem;
+    }
+
+    .custom-file-label i {
+        color: var(--accent);
+        margin-right: 8px;
+    }
+
+    /* Form Actions */
+    .form-actions {
+        display: grid;
+        grid-template-columns: 2fr 1fr;
+        gap: 15px;
+        margin-top: 20px;
+    }
+
+    .btn.primary {
+        background: linear-gradient(135deg, var(--primary), var(--accent));
+        color: white;
+        border: none;
+        padding: 16px;
+        border-radius: 15px;
+        font-weight: 700;
+        cursor: pointer;
+        transition: 0.3s;
+    }
+
+    .btn.primary:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 8px 20px rgba(0, 184, 148, 0.3);
+    }
+
+    .btn.secondary {
+        background: rgba(255, 255, 255, 0.05);
+        color: white;
+        border: 1px solid rgba(255, 255, 255, 0.1);
+        padding: 16px;
+        border-radius: 15px;
+        text-align: center;
+        text-decoration: none;
+        font-weight: 600;
+        transition: 0.3s;
+    }
+
+    .btn.secondary:hover {
+        background: rgba(255, 255, 255, 0.15);
+    }
+</style>
+
+<div class="glass-card form-container">
+    <h2><i class="fas fa-edit"></i> Edit Medical Report</h2>
+    
+    <form action="{{ url_for('edit_report', report_id=report.report_id) }}" 
+          method="POST" enctype="multipart/form-data" class="report-form">
+        
+        <div class="input-group">
+            <label>Topic / Title</label>
+            <input type="text" name="topic" value="{{ report.topic }}" placeholder="Enter report title" required>
+        </div>
+
+        <div class="input-group">
+            <label>Content / Description</label>
+            <textarea name="content" rows="5" placeholder="Update report findings..." required>{{ report.content }}</textarea>
+        </div>
+
+        <div class="input-group">
+            <label>Current Report Document</label>
+            <div class="current-image-preview" 
+                 style="background-image: url('{{ url_for('static', filename='uploads/' + report.image_path) }}');">
+                <div class="preview-badge">Current File</div>
+            </div>
+            
+            <label style="margin-top: 15px;">Update Image <span style="font-weight: normal; opacity: 0.6;">(Optional)</span></label>
+            <div class="file-upload-wrapper" id="upload-box">
+                <input type="file" name="report_image" id="report_image" accept="image/*">
+                <div class="custom-file-label">
+                    <i class="fas fa-sync-alt"></i> 
+                    <span id="file-text">Click to select a new file to replace the current one</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="form-actions">
+            <button type="submit" class="btn primary">
+                <i class="fas fa-check-circle"></i> Save Changes
+            </button>
+            <a href="{{ url_for('view_details') }}" class="btn secondary">Cancel</a>
+        </div>
+    </form>
+</div>
+
+<script>
+    const fileInput = document.getElementById('report_image');
+    const fileText = document.getElementById('file-text');
+    const uploadBox = document.getElementById('upload-box');
+
+    fileInput.addEventListener('change', function() {
+        if (this.files && this.files.length > 0) {
+            fileText.textContent = "New file ready: " + this.files[0].name;
+            uploadBox.style.borderColor = "var(--accent)";
+            uploadBox.style.background = "rgba(9, 132, 227, 0.1)";
+        }
+    });
+</script>
+{% endblock %}

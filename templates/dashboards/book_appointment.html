@@ -1,0 +1,29 @@
+{% extends 'layout.html' %}
+{% block content %}
+<div class="glass-card form-container">
+    <h2><i class="fas fa-calendar-plus"></i> Request Appointment</h2>
+    <form method="POST" class="report-form">
+        <div class="input-group">
+            <label>Select Doctor</label>
+            <select name="doctor_id" required>
+                {% for doc in doctors %}
+                <option value="{{ doc.id }}">Dr. {{ doc.username }}</option>
+                {% endfor %}
+            </select>
+        </div>
+        <div class="input-group">
+            <label>Preferred Date</label>
+            <input type="date" name="date" required>
+        </div>
+        <div class="input-group">
+            <label>Preferred Time</label>
+            <input type="time" name="time" required>
+        </div>
+        <div class="input-group">
+            <label>Reason for Visit</label>
+            <textarea name="reason" rows="3" required></textarea>
+        </div>
+        <button type="submit" class="btn primary">Send Request</button>
+    </form>
+</div>
+{% endblock %}

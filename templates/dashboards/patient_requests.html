@@ -1,0 +1,193 @@
+{% extends 'layout.html' %}
+
+{% block content %}
+<style>
+    .view-header {
+        margin-bottom: 35px;
+        text-align: left;
+    }
+
+    .view-header h2 {
+        color: white;
+        font-size: 1.8rem;
+        display: flex;
+        align-items: center;
+        gap: 15px;
+        margin-bottom: 8px;
+    }
+
+    .view-header h2 i {
+        color: var(--primary);
+    }
+
+    .view-header p {
+        color: rgba(255, 255, 255, 0.6);
+        font-size: 0.95rem;
+    }
+
+    /* Requests Container */
+    .requests-container {
+        display: flex;
+        flex-direction: column;
+        gap: 20px;
+        max-width: 900px;
+    }
+
+    .request-item-card {
+        background: rgba(255, 255, 255, 0.03);
+        border: 1px solid rgba(255, 255, 255, 0.1);
+        border-radius: 20px;
+        padding: 25px 30px;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        transition: all 0.3s ease;
+    }
+
+    .request-item-card:hover {
+        background: rgba(255, 255, 255, 0.07);
+        border-color: var(--accent);
+        transform: scale(1.01);
+    }
+
+    /* Doctor Info Styling */
+    .doctor-info {
+        display: flex;
+        align-items: center;
+        gap: 20px;
+    }
+
+    .doc-avatar {
+        width: 60px;
+        height: 60px;
+        background: rgba(9, 132, 227, 0.15);
+        color: var(--accent);
+        border-radius: 15px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 1.8rem;
+        border: 1px solid rgba(9, 132, 227, 0.3);
+    }
+
+    .doctor-info .label {
+        display: block;
+        font-size: 0.75rem;
+        text-transform: uppercase;
+        letter-spacing: 1px;
+        color: rgba(255, 255, 255, 0.4);
+        margin-bottom: 4px;
+    }
+
+    .doctor-info h3 {
+        margin: 0;
+        color: white;
+        font-size: 1.2rem;
+        font-weight: 600;
+    }
+
+    /* Action Buttons */
+    .action-buttons {
+        display: flex;
+        gap: 15px;
+    }
+
+    .btn-action {
+        text-decoration: none;
+        padding: 12px 25px;
+        border-radius: 12px;
+        font-weight: 600;
+        font-size: 0.9rem;
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        transition: 0.3s;
+    }
+
+    .btn-action.accept {
+        background: rgba(0, 184, 148, 0.1);
+        color: var(--primary);
+        border: 1px solid rgba(0, 184, 148, 0.3);
+    }
+
+    .btn-action.accept:hover {
+        background: var(--primary);
+        color: white;
+        box-shadow: 0 0 20px rgba(0, 184, 148, 0.4);
+    }
+
+    .btn-action.reject {
+        background: rgba(214, 48, 49, 0.1);
+        color: #ff7675;
+        border: 1px solid rgba(214, 48, 49, 0.3);
+    }
+
+    .btn-action.reject:hover {
+        background: #d63031;
+        color: white;
+        box-shadow: 0 0 20px rgba(214, 48, 49, 0.4);
+    }
+
+    /* Empty State */
+    .empty-state {
+        text-align: center;
+        padding: 60px;
+        color: rgba(255, 255, 255, 0.4);
+        border: 2px dashed rgba(255, 255, 255, 0.1);
+    }
+
+    .empty-state i {
+        font-size: 3rem;
+        margin-bottom: 15px;
+        display: block;
+        opacity: 0.5;
+    }
+
+    @media (max-width: 768px) {
+        .request-item-card {
+            flex-direction: column;
+            gap: 20px;
+            text-align: center;
+        }
+        .doctor-info { flex-direction: column; }
+    }
+</style>
+
+<div class="view-header">
+    <h2><i class="fas fa-shield-alt"></i> Permission Center</h2>
+    <p>The following medical professionals are requesting authorized access to your health profile.</p>
+</div>
+
+<div class="requests-container">
+    {% for req in requests %}
+    <div class="glass-card request-item-card">
+        <div class="doctor-info">
+            <div class="doc-avatar">
+                <i class="fas fa-user-md"></i>
+            </div>
+            <div>
+                <span class="label">Medical Professional</span>
+                <h3>Dr. {{ req.doctor_name }}</h3>
+            </div>
+        </div>
+        
+        <div class="action-buttons">
+            <a href="{{ url_for('update_request', request_id=req.request_id, action='accepted') }}" 
+               class="btn-action accept">
+               <i class="fas fa-check-circle"></i> Grant Access
+            </a>
+            <a href="{{ url_for('update_request', request_id=req.request_id, action='rejected') }}" 
+               class="btn-action reject">
+               <i class="fas fa-times-circle"></i> Deny
+            </a>
+        </div>
+    </div>
+    {% else %}
+    <div class="glass-card empty-state">
+        <i class="fas fa-user-shield"></i>
+        <p>You have no pending access requests. Your data is currently private.</p>
+    </div>
+    {% endfor %}
+</div>
+
+{% endblock %}

@@ -1,0 +1,185 @@
+{% extends 'layout.html' %}
+
+{% block content %}
+<style>
+    .form-container {
+        max-width: 700px;
+        margin: 20px auto;
+        padding: 40px;
+        background: rgba(255, 255, 255, 0.03);
+        border: 1px solid rgba(255, 255, 255, 0.1);
+        border-radius: 30px;
+    }
+
+    .form-container h2 {
+        color: var(--primary);
+        font-size: 1.8rem;
+        margin-bottom: 10px;
+        display: flex;
+        align-items: center;
+        gap: 15px;
+    }
+
+    .form-container p {
+        color: rgba(255, 255, 255, 0.6);
+        margin-bottom: 30px;
+        font-size: 0.95rem;
+    }
+
+    .report-form {
+        display: flex;
+        flex-direction: column;
+        gap: 25px;
+    }
+
+    .input-group {
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+    }
+
+    .input-group label {
+        font-size: 0.9rem;
+        font-weight: 600;
+        color: rgba(255, 255, 255, 0.8);
+        margin-left: 5px;
+    }
+
+    /* Glass Input Styling */
+    input[type="text"], 
+    textarea {
+        background: rgba(255, 255, 255, 0.05);
+        border: 1px solid rgba(255, 255, 255, 0.1);
+        border-radius: 12px;
+        padding: 15px;
+        color: white;
+        font-size: 1rem;
+        outline: none;
+        transition: all 0.3s ease;
+    }
+
+    input[type="text"]:focus, 
+    textarea:focus {
+        background: rgba(255, 255, 255, 0.1);
+        border-color: var(--primary);
+        box-shadow: 0 0 15px rgba(0, 184, 148, 0.2);
+    }
+
+    textarea {
+        resize: vertical;
+        min-height: 120px;
+    }
+
+    /* Custom File Upload Styling */
+    .file-upload-wrapper {
+        position: relative;
+        width: 100%;
+        height: 100px;
+        border: 2px dashed rgba(255, 255, 255, 0.2);
+        border-radius: 15px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        cursor: pointer;
+        transition: 0.3s;
+        overflow: hidden;
+    }
+
+    .file-upload-wrapper:hover {
+        border-color: var(--primary);
+        background: rgba(0, 184, 148, 0.05);
+    }
+
+    .file-upload-wrapper input[type="file"] {
+        position: absolute;
+        width: 100%;
+        height: 100%;
+        opacity: 0;
+        cursor: pointer;
+        z-index: 2;
+    }
+
+    .custom-file-label {
+        text-align: center;
+        color: rgba(255, 255, 255, 0.5);
+        pointer-events: none;
+    }
+
+    .custom-file-label i {
+        font-size: 2rem;
+        display: block;
+        margin-bottom: 8px;
+        color: var(--accent);
+    }
+
+    .btn.primary {
+        background: linear-gradient(135deg, var(--primary), var(--accent));
+        color: white;
+        border: none;
+        padding: 16px;
+        border-radius: 15px;
+        font-weight: 700;
+        font-size: 1.1rem;
+        cursor: pointer;
+        transition: 0.3s;
+        box-shadow: 0 4px 15px rgba(0, 184, 148, 0.2);
+        margin-top: 10px;
+    }
+
+    .btn.primary:hover {
+        transform: translateY(-3px);
+        box-shadow: 0 8px 25px rgba(0, 184, 148, 0.4);
+    }
+
+    /* Simple feedback for file selection */
+    .file-selected .custom-file-label {
+        color: var(--primary);
+    }
+</style>
+
+<div class="glass-card form-container">
+    <h2><i class="fas fa-file-medical"></i> Submit Medical Report</h2>
+    <p>Upload a clear photo or scan of your report to update your digital health record.</p>
+    
+    <form action="/patient/add-details" method="POST" enctype="multipart/form-data" class="report-form">
+        <div class="input-group">
+            <label>Topic / Title</label>
+            <input type="text" name="topic" placeholder="e.g., Annual Blood Test" required>
+        </div>
+
+        <div class="input-group">
+            <label>Content / Description</label>
+            <textarea name="content" placeholder="Briefly describe the findings or reasons for this report..." required></textarea>
+        </div>
+
+        <div class="input-group">
+            <label>Upload Image (JPG/PNG)</label>
+            <div class="file-upload-wrapper" id="upload-box">
+                <input type="file" name="report_image" id="report_image" accept="image/*" required>
+                <div class="custom-file-label">
+                    <i class="fas fa-cloud-upload-alt"></i> 
+                    <span id="file-text">Click or Drag to upload your report</span>
+                </div>
+            </div>
+        </div>
+
+        <button type="submit" class="btn primary">
+            <i class="fas fa-paper-plane" style="margin-right: 8px;"></i> Finalize Submission
+        </button>
+    </form>
+</div>
+
+<script>
+    const fileInput = document.getElementById('report_image');
+    const fileText = document.getElementById('file-text');
+    const uploadBox = document.getElementById('upload-box');
+
+    fileInput.addEventListener('change', function() {
+        if (this.files && this.files.length > 0) {
+            fileText.textContent = "File Selected: " + this.files[0].name;
+            uploadBox.style.borderColor = "var(--primary)";
+            uploadBox.style.background = "rgba(0, 184, 148, 0.1)";
+        }
+    });
+</script>
+{% endblock %}

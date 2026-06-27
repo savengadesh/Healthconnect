@@ -1,0 +1,108 @@
+{% extends 'lab_layout.html' %}
+
+{% block content %}
+<style>
+    .welcome-container {
+        animation: slideUp 0.6s cubic-bezier(0.2, 0.8, 0.2, 1);
+    }
+
+    @keyframes slideUp {
+        from { opacity: 0; transform: translateY(20px); }
+        to { opacity: 1; transform: translateY(0); }
+    }
+
+    .welcome-banner {
+        position: relative;
+        padding: 60px;
+        background: radial-gradient(circle at top left, rgba(85, 239, 196, 0.08), transparent);
+        overflow: hidden;
+    }
+
+    /* Decorative Glass Accent */
+    .welcome-banner::after {
+        content: '';
+        position: absolute;
+        top: -100px;
+        right: -100px;
+        width: 300px;
+        height: 300px;
+        background: var(--primary);
+        filter: blur(120px);
+        opacity: 0.1;
+        pointer-events: none;
+    }
+
+    .welcome-banner h1 {
+        font-size: 2.2rem;
+        font-weight: 800;
+        margin-bottom: 15px;
+        color: white;
+        letter-spacing: -0.5px;
+    }
+
+    .welcome-banner p {
+        color: rgba(255, 255, 255, 0.5);
+        font-size: 1.1rem;
+        max-width: 500px;
+        line-height: 1.6;
+        margin-bottom: 40px;
+    }
+
+    /* Bento Stat Pod */
+    .quick-stats {
+        display: flex;
+        gap: 20px;
+    }
+
+    .stat-item {
+        background: rgba(255, 255, 255, 0.03);
+        border: 1px solid rgba(85, 239, 196, 0.2);
+        padding: 30px;
+        border-radius: 20px;
+        min-width: 200px;
+        transition: 0.3s;
+        display: flex;
+        flex-direction: column;
+        gap: 5px;
+    }
+
+    .stat-item:hover {
+        background: rgba(85, 239, 196, 0.05);
+        border-color: var(--primary);
+        transform: scale(1.02);
+    }
+
+    .stat-number {
+        font-size: 3rem;
+        font-weight: 800;
+        color: var(--primary);
+        line-height: 1;
+        font-family: 'JetBrains Mono', monospace; /* Modern technical font */
+    }
+
+    .stat-label {
+        font-size: 0.75rem;
+        font-weight: 700;
+        text-transform: uppercase;
+        letter-spacing: 2px;
+        color: rgba(255, 255, 255, 0.3);
+    }
+
+    /* Mobile Responsive */
+    @media (max-width: 768px) {
+        .welcome-banner { padding: 30px; }
+        .welcome-banner h1 { font-size: 1.6rem; }
+    }
+</style>
+
+<div class="welcome-container">
+    <div class="glass-card welcome-banner">
+        <div style="position: relative; z-index: 1;">
+            <h1>Terminal Active: <span style="color: var(--primary);">{{ session['username'] }}</span></h1>
+            <p>Laboratory systems are fully operational. You have elevated clearance to manage diagnostic requests and finalize clinical scan results.</p>
+            
+            
+        </div>
+    </div>
+</div>
+{% endblock %}

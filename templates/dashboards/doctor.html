@@ -1,0 +1,128 @@
+{% extends 'doctor_layout.html' %}
+
+{% block content %}
+<style>
+    .welcome-container {
+        padding-top: 10px;
+        animation: fadeIn 0.8s ease-out;
+    }
+
+    @keyframes fadeIn {
+        from { opacity: 0; transform: translateY(10px); }
+        to { opacity: 1; transform: translateY(0); }
+    }
+
+    .welcome-banner {
+        padding: 50px;
+        background: linear-gradient(135deg, rgba(255, 255, 255, 0.05) 0%, rgba(255, 255, 255, 0.01) 100%);
+        border: 1px solid var(--border);
+        border-radius: 30px;
+        position: relative;
+        overflow: hidden;
+    }
+
+    /* Decorative background glow */
+    .welcome-banner::before {
+        content: '';
+        position: absolute;
+        top: -50px;
+        right: -50px;
+        width: 200px;
+        height: 200px;
+        background: var(--primary);
+        filter: blur(100px);
+        opacity: 0.1;
+        z-index: 0;
+    }
+
+    .welcome-banner h1 {
+        font-size: 2.2rem;
+        margin: 0 0 10px 0;
+        color: white;
+        position: relative;
+        z-index: 1;
+    }
+
+    .welcome-banner p {
+        color: rgba(255, 255, 255, 0.6);
+        font-size: 1.1rem;
+        margin-bottom: 40px;
+        max-width: 600px;
+        position: relative;
+        z-index: 1;
+    }
+
+    /* Quick Stats Pods */
+    .quick-stats {
+        display: flex;
+        gap: 25px;
+        position: relative;
+        z-index: 1;
+    }
+
+    .stat-item {
+        background: rgba(0, 0, 0, 0.3);
+        padding: 25px 35px;
+        border-radius: 20px;
+        border: 1px solid rgba(241, 196, 15, 0.2);
+        display: flex;
+        flex-direction: column;
+        align-items: flex-start;
+        min-width: 180px;
+        transition: 0.3s all ease;
+    }
+
+    .stat-item:hover {
+        border-color: var(--primary);
+        transform: translateY(-5px);
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+        background: rgba(241, 196, 15, 0.05);
+    }
+
+    .stat-number {
+        font-size: 2.5rem;
+        font-weight: 800;
+        color: var(--primary);
+        line-height: 1;
+        margin-bottom: 8px;
+        text-shadow: 0 0 15px rgba(241, 196, 15, 0.3);
+    }
+
+    .stat-label {
+        font-size: 0.85rem;
+        text-transform: uppercase;
+        letter-spacing: 1.5px;
+        color: rgba(255, 255, 255, 0.4);
+        font-weight: 600;
+    }
+
+    @media (max-width: 768px) {
+        .quick-stats { flex-direction: column; }
+        .welcome-banner { padding: 30px; }
+    }
+</style>
+
+<div class="welcome-container">
+    <div class="glass-card welcome-banner">
+        <h1>Welcome back, <span style="color: var(--doc-primary);">Dr. {{ session['username'] }}</span></h1>
+        <p>The clinical network is active. Below is the current census of registered users within the HealthConnect ecosystem.</p>
+        
+        <div class="quick-stats">
+            <div class="stat-item">
+                <span class="stat-label"><i class="fas fa-user-injured"></i> Patients</span>
+                <span class="stat-number">{{ patient_count }}</span>
+            </div>
+            
+            <div class="stat-item">
+                <span class="stat-label"><i class="fas fa-vial"></i> Lab Staff</span>
+                <span class="stat-number">{{ lab_count }}</span>
+            </div>
+
+            <div class="stat-item">
+                <span class="stat-label"><i class="fas fa-user-md"></i> Physicians</span>
+                <span class="stat-number">{{ doctor_count }}</span>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

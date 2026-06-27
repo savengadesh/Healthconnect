@@ -1,0 +1,210 @@
+{% extends 'layout.html' %}
+
+{% block content %}
+<style>
+    :root {
+        --ocean-deep: #0f172a;
+        --ocean-mid: #1e293b;
+        --ocean-bright: #38bdf8; /* Azure Blue */
+        --ocean-cyan: #22d3ee;
+        --glass-bg: rgba(255, 255, 255, 0.03);
+        --glass-border: rgba(255, 255, 255, 0.08);
+    }
+
+    .query-layout {
+        display: grid;
+        grid-template-columns: 1fr 1.2fr;
+        gap: 30px;
+        padding: 20px;
+        animation: fadeIn 0.6s ease-out;
+    }
+
+    h3 {
+        color: #fff;
+        font-size: 1.4rem;
+        margin-bottom: 25px;
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        letter-spacing: -0.5px;
+    }
+
+    h3 i { color: var(--ocean-cyan); }
+
+    /* --- Form Section --- */
+    .form-box {
+        background: var(--glass-bg);
+        border: 1px solid var(--glass-border);
+        border-radius: 24px;
+        padding: 40px;
+        backdrop-filter: blur(20px);
+    }
+
+    .input-group {
+        margin-bottom: 25px;
+    }
+
+    .input-group label {
+        display: block;
+        color: rgba(255, 255, 255, 0.6);
+        font-size: 0.85rem;
+        font-weight: 600;
+        margin-bottom: 10px;
+        text-transform: uppercase;
+        letter-spacing: 1px;
+    }
+
+    input[type="text"], textarea {
+        width: 100%;
+        background: rgba(0, 0, 0, 0.2);
+        border: 1px solid var(--glass-border);
+        border-radius: 14px;
+        padding: 15px 20px;
+        color: white;
+        font-family: inherit;
+        font-size: 1rem;
+        transition: 0.3s;
+        box-sizing: border-box;
+    }
+
+    input:focus, textarea:focus {
+        outline: none;
+        border-color: var(--ocean-cyan);
+        background: rgba(34, 211, 238, 0.03);
+        box-shadow: 0 0 20px rgba(34, 211, 238, 0.1);
+    }
+
+    .btn.primary {
+        width: 100%;
+        padding: 16px;
+        background: linear-gradient(135deg, var(--ocean-bright), var(--ocean-cyan));
+        color: var(--ocean-deep);
+        border: none;
+        border-radius: 14px;
+        font-weight: 800;
+        text-transform: uppercase;
+        letter-spacing: 1px;
+        cursor: pointer;
+        transition: 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    }
+
+    .btn.primary:hover {
+        transform: translateY(-3px);
+        box-shadow: 0 10px 25px rgba(56, 189, 248, 0.4);
+        filter: brightness(1.1);
+    }
+
+    /* --- History Section --- */
+    .query-history {
+        display: flex;
+        flex-direction: column;
+    }
+
+    .scroll-area {
+        max-height: 70vh;
+        overflow-y: auto;
+        padding-right: 15px;
+    }
+
+    .query-item {
+        background: var(--glass-bg);
+        border: 1px solid var(--glass-border);
+        border-radius: 20px;
+        padding: 25px;
+        margin-bottom: 20px;
+        transition: 0.3s;
+    }
+
+    .query-item:hover {
+        background: rgba(255, 255, 255, 0.06);
+        border-color: rgba(255, 255, 255, 0.2);
+    }
+
+    .query-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 12px;
+    }
+
+    .query-header strong {
+        color: var(--ocean-cyan);
+        font-size: 1.1rem;
+    }
+
+    .date-tag {
+        background: rgba(255, 255, 255, 0.05);
+        padding: 4px 10px;
+        border-radius: 8px;
+        font-size: 0.75rem;
+        color: rgba(255, 255, 255, 0.4);
+    }
+
+    .query-text {
+        color: rgba(255, 255, 255, 0.7);
+        font-size: 0.95rem;
+        line-height: 1.6;
+        margin: 0;
+    }
+
+    /* Custom Scrollbar */
+    .scroll-area::-webkit-scrollbar { width: 6px; }
+    .scroll-area::-webkit-scrollbar-track { background: transparent; }
+    .scroll-area::-webkit-scrollbar-thumb { background: var(--glass-border); border-radius: 10px; }
+    .scroll-area::-webkit-scrollbar-thumb:hover { background: var(--ocean-bright); }
+
+    .empty-state {
+        text-align: center;
+        padding: 60px;
+        color: rgba(255, 255, 255, 0.2);
+    }
+
+    @keyframes fadeIn {
+        from { opacity: 0; transform: translateY(10px); }
+        to { opacity: 1; transform: translateY(0); }
+    }
+
+    @media (max-width: 992px) {
+        .query-layout { grid-template-columns: 1fr; }
+    }
+</style>
+
+<div class="query-layout">
+    <div class="glass-card form-box">
+        <h3><i class="fas fa-paper-plane"></i> Log a New Query</h3>
+        <form method="POST">
+            <div class="input-group">
+                <label>Subject of Concern</label>
+                <input type="text" name="subject" placeholder="e.g., Medicine Schedule, Lab Update" required>
+            </div>
+            <div class="input-group">
+                <label>Message Details</label>
+                <textarea name="message" rows="6" placeholder="Describe your inquiry in detail..." required></textarea>
+            </div>
+            <button type="submit" class="btn primary">
+                <i class="fas fa-shield-alt"></i> Submit Securely
+            </button>
+        </form>
+    </div>
+
+    <div class="query-history">
+        <h3><i class="fas fa-history"></i> Submission History</h3>
+        <div class="scroll-area">
+            {% for q in queries %}
+            <div class="glass-card query-item">
+                <div class="query-header">
+                    <strong>{{ q.subject }}</strong>
+                    <small class="date-tag">{{ q.created_at.strftime('%d %b %Y') }}</small>
+                </div>
+                <p class="query-text">{{ q.message }}</p>
+            </div>
+            {% else %}
+            <div class="glass-card empty-state">
+                <i class="fas fa-comment-slash" style="font-size: 2.5rem; margin-bottom: 15px; display: block;"></i>
+                <p>No queries recorded in your file yet.</p>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+</div>
+{% endblock %}

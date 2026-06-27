@@ -1,0 +1,202 @@
+{% extends 'layout.html' %}
+
+{% block content %}
+<style>
+    .view-header {
+        margin-bottom: 30px;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+    }
+
+    .view-header h2 {
+        color: white;
+        font-size: 1.8rem;
+        position: relative;
+    }
+
+    .view-header h2::after {
+        content: '';
+        display: block;
+        width: 50px;
+        height: 4px;
+        background: var(--primary);
+        margin-top: 8px;
+        border-radius: 10px;
+    }
+
+    /* Reports Grid Layout */
+    .reports-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+        gap: 25px;
+        padding-bottom: 40px;
+    }
+
+    .report-card {
+        background: rgba(255, 255, 255, 0.03);
+        border: 1px solid rgba(255, 255, 255, 0.1);
+        border-radius: 20px;
+        overflow: hidden;
+        transition: all 0.3s ease;
+        display: flex;
+        flex-direction: column;
+    }
+
+    .report-card:hover {
+        transform: translateY(-8px);
+        background: rgba(255, 255, 255, 0.07);
+        border-color: var(--primary);
+        box-shadow: 0 15px 35px rgba(0, 0, 0, 0.2);
+    }
+
+    /* Image Styling */
+    .report-image {
+        height: 180px;
+        background-size: cover;
+        background-position: center;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        position: relative;
+    }
+
+    .report-image::after {
+        content: 'View Report';
+        position: absolute;
+        inset: 0;
+        background: rgba(0, 184, 148, 0.2);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: white;
+        font-weight: bold;
+        opacity: 0;
+        transition: 0.3s;
+        backdrop-filter: blur(2px);
+    }
+
+    .report-card:hover .report-image::after {
+        opacity: 1;
+    }
+
+    /* Info Section */
+    .report-info {
+        padding: 20px;
+        flex-grow: 1;
+        display: flex;
+        flex-direction: column;
+    }
+
+    .report-info h3 {
+        margin: 0;
+        color: var(--primary);
+        font-size: 1.2rem;
+        font-weight: 600;
+    }
+
+    .date {
+        font-size: 0.85rem;
+        color: rgba(255, 255, 255, 0.4);
+        margin: 5px 0 15px 0;
+        display: block;
+    }
+
+    .content-preview {
+        font-size: 0.9rem;
+        color: rgba(255, 255, 255, 0.7);
+        line-height: 1.5;
+        margin-bottom: 20px;
+    }
+
+    /* Action Buttons */
+    .card-actions {
+        margin-top: auto;
+        display: flex;
+        gap: 12px;
+        justify-content: flex-end;
+        padding-top: 15px;
+        border-top: 1px solid rgba(255, 255, 255, 0.05);
+    }
+
+    .btn-icon {
+        width: 40px;
+        height: 40px;
+        border-radius: 10px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        text-decoration: none;
+        transition: 0.3s;
+        font-size: 0.9rem;
+    }
+
+    .btn-icon.edit {
+        background: rgba(9, 132, 227, 0.1);
+        color: var(--accent);
+        border: 1px solid rgba(9, 132, 227, 0.2);
+    }
+
+    .btn-icon.edit:hover {
+        background: var(--accent);
+        color: white;
+    }
+
+    .btn-icon.delete {
+        background: rgba(214, 48, 49, 0.1);
+        color: #ff7675;
+        border: 1px solid rgba(214, 48, 49, 0.2);
+    }
+
+    .btn-icon.delete:hover {
+        background: #d63031;
+        color: white;
+    }
+
+    /* Empty State */
+    .empty-state {
+        text-align: center;
+        padding: 60px;
+        color: rgba(255, 255, 255, 0.5);
+    }
+
+    .empty-state a {
+        color: var(--primary);
+        text-decoration: none;
+        font-weight: bold;
+    }
+</style>
+
+<div class="view-header">
+    <h2>Medical Records History</h2>
+    <a href="{{ url_for('add_details') }}" class="btn primary" style="padding: 10px 20px; font-size: 0.9rem;">
+        <i class="fas fa-plus"></i> New Report
+    </a>
+</div>
+
+<div class="reports-grid">
+    {% for report in reports %}
+    <div class="report-card">
+        <div class="report-image" style="background-image: url('{{ url_for('static', filename='uploads/' + report.image_path) }}');"></div>
+        <div class="report-info">
+            <h3>{{ report.topic }}</h3>
+            <span class="date"><i class="far fa-clock"></i> {{ report.created_at.strftime('%b %d, %Y') }}</span>
+            <p class="content-preview">{{ report.content[:100] }}{% if report.content|length > 100 %}...{% endif %}</p>
+            
+            <div class="card-actions">
+                <a href="{{ url_for('edit_report', report_id=report.report_id) }}" class="btn-icon edit" title="Edit Report">
+                    <i class="fas fa-edit"></i>
+                </a>
+                <a href="{{ url_for('delete_report', report_id=report.report_id) }}" class="btn-icon delete" onclick="return confirm('Permanent delete this report?')" title="Delete Report">
+                    <i class="fas fa-trash"></i>
+                </a>
+            </div>
+        </div>
+    </div>
+    {% else %}
+    <div class="full-width empty-state">
+        <i class="fas fa-folder-open" style="font-size: 3rem; margin-bottom: 15px; display: block;"></i>
+        <p>Your medical archive is empty.</p>
+        <a href="{{ url_for('add_details') }}">Upload your first report now.</a>
+    </div>
+    {% endfor %}
+</div>
+{% endblock %}

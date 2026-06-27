@@ -1,0 +1,154 @@
+{% extends 'lab_layout.html' %}
+
+{% block content %}
+<style>
+    /* Header Section */
+    .view-header {
+        margin-bottom: 35px;
+        animation: fadeIn 0.5s ease;
+    }
+
+    .view-header h2 {
+        font-size: 1.8rem;
+        color: white;
+        display: flex;
+        align-items: center;
+        gap: 12px;
+    }
+
+    .view-header h2 i {
+        color: var(--primary);
+    }
+
+    .view-header p {
+        color: rgba(255, 255, 255, 0.4);
+        margin-top: 8px;
+        font-size: 0.95rem;
+    }
+
+    /* Grid Layout */
+    .doctor-grid-lab {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+        gap: 20px;
+    }
+
+    /* Bento Doctor Card */
+    .doctor-card-lab {
+        background: var(--card-bg);
+        border: 1px solid var(--border);
+        border-radius: 20px;
+        padding: 20px;
+        transition: 0.3s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+        display: flex;
+        align-items: center;
+        position: relative;
+        overflow: hidden;
+    }
+
+    .doctor-card-lab:hover {
+        background: rgba(255, 255, 255, 0.07);
+        border-color: var(--accent);
+        transform: scale(1.02);
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+    }
+
+    /* Icon Section */
+    .doc-icon-circle {
+        width: 55px;
+        height: 55px;
+        background: rgba(129, 236, 236, 0.1);
+        color: var(--accent);
+        border-radius: 14px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 1.2rem;
+        margin-right: 20px;
+        transition: 0.3s;
+    }
+
+    .doctor-card-lab:hover .doc-icon-circle {
+        background: var(--accent);
+        color: #121417;
+        box-shadow: 0 0 15px rgba(129, 236, 236, 0.3);
+    }
+
+    /* Text Meta */
+    .doc-meta h3 {
+        color: white;
+        margin: 0 0 4px 0;
+        font-size: 1.1rem;
+        font-weight: 700;
+    }
+
+    .specialty-tag {
+        display: inline-block;
+        font-size: 0.7rem;
+        font-weight: 800;
+        text-transform: uppercase;
+        letter-spacing: 1px;
+        padding: 4px 10px;
+        background: rgba(85, 239, 196, 0.05);
+        color: var(--primary);
+        border-radius: 6px;
+        border: 1px solid rgba(85, 239, 196, 0.2);
+    }
+
+    /* Decorative Communication Pulse */
+    .doctor-card-lab::after {
+        content: '';
+        position: absolute;
+        right: 20px;
+        width: 6px;
+        height: 6px;
+        background: var(--primary);
+        border-radius: 50%;
+        box-shadow: 0 0 10px var(--primary);
+        opacity: 0.6;
+    }
+
+    /* Empty State */
+    .empty-state {
+        grid-column: 1 / -1;
+        text-align: center;
+        padding: 80px;
+        border: 2px dashed var(--border);
+        border-radius: 24px;
+    }
+
+    .empty-state p {
+        color: rgba(255, 255, 255, 0.2);
+        font-size: 1.1rem;
+    }
+
+    @keyframes fadeIn {
+        from { opacity: 0; }
+        to { opacity: 1; }
+    }
+</style>
+
+<div class="view-header">
+    <h2><i class="fas fa-user-md"></i> Clinical Network</h2>
+    <p>Directory of registered physicians for diagnostic result coordination.</p>
+</div>
+
+<div class="doctor-grid-lab">
+    {% for doc in doctors %}
+    <div class="glass-card doctor-card-lab">
+        <div class="doc-icon-circle">
+            <i class="fas fa-stethoscope"></i>
+        </div>
+        <div class="doc-meta">
+            <h3>Dr. {{ doc.username }}</h3>
+            <span class="specialty-tag">Medical Practitioner</span>
+        </div>
+    </div>
+    {% else %}
+    <div class="glass-card empty-state">
+        <i class="fas fa-user-slash" style="font-size: 3rem; margin-bottom: 20px; display: block; opacity: 0.1;"></i>
+        <p>No active physicians found in the system network.</p>
+    </div>
+    {% endfor %}
+</div>
+{% endblock %}

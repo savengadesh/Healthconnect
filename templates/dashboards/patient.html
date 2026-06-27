@@ -1,0 +1,189 @@
+{% extends 'layout.html' %}
+
+{% block content %}
+<style>
+    :root {
+        --ocean-primary: #38bdf8;
+        --ocean-accent: #22d3ee;
+        --glass-bg: rgba(255, 255, 255, 0.03);
+        --glass-border: rgba(255, 255, 255, 0.08);
+    }
+
+    .patient-container {
+        padding: 20px;
+        animation: fadeIn 0.8s ease-out;
+    }
+
+    /* --- Top Stats Bar --- */
+    .stats-row {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 20px;
+        margin-bottom: 30px;
+    }
+
+    .stat-pill {
+        background: var(--glass-bg);
+        border: 1px solid var(--glass-border);
+        border-radius: 20px;
+        padding: 20px 25px;
+        display: flex;
+        align-items: center;
+        gap: 20px;
+        transition: 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    .stat-pill:hover {
+        background: rgba(56, 189, 248, 0.05);
+        border-color: var(--ocean-primary);
+        transform: translateY(-3px);
+    }
+
+    .icon-box {
+        width: 50px;
+        height: 50px;
+        background: rgba(56, 189, 248, 0.1);
+        color: var(--ocean-primary);
+        border-radius: 12px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 1.3rem;
+    }
+
+    .stat-info h4 {
+        font-size: 1.8rem;
+        margin: 0;
+        color: white;
+        font-family: 'JetBrains Mono', monospace;
+    }
+
+    .stat-info span {
+        font-size: 0.75rem;
+        color: rgba(255, 255, 255, 0.4);
+        text-transform: uppercase;
+        letter-spacing: 1px;
+        font-weight: 700;
+    }
+
+    /* --- Dashboard Grid --- */
+    .dashboard-grid {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 25px;
+    }
+
+    .stat-card {
+        background: var(--glass-bg);
+        border: 1px solid var(--glass-border);
+        border-radius: 24px;
+        padding: 30px;
+        position: relative;
+        overflow: hidden;
+    }
+
+    .status-active {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        font-size: 1.2rem;
+        font-weight: 700;
+        color: white;
+        margin-top: 10px;
+    }
+
+    .pulse {
+        width: 10px;
+        height: 10px;
+        background: #4ade80;
+        border-radius: 50%;
+        box-shadow: 0 0 10px #4ade80;
+        animation: pulse-glow 2s infinite;
+    }
+
+    .card-icon {
+        position: absolute;
+        right: -10px;
+        bottom: -10px;
+        font-size: 5rem;
+        opacity: 0.03;
+        color: var(--ocean-primary);
+    }
+
+    .full-width { grid-column: 1 / -1; }
+
+    .btn.primary {
+        background: var(--ocean-primary);
+        color: #0f172a;
+        padding: 12px 24px;
+        border-radius: 12px;
+        font-weight: 700;
+        border: none;
+        cursor: pointer;
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        transition: 0.3s;
+    }
+
+    .btn.primary:hover {
+        background: white;
+        box-shadow: 0 0 20px rgba(56, 189, 248, 0.4);
+    }
+
+    @keyframes pulse-glow {
+        0% { opacity: 0.5; }
+        50% { opacity: 1; }
+        100% { opacity: 0.5; }
+    }
+
+    @keyframes fadeIn {
+        from { opacity: 0; transform: translateY(10px); }
+        to { opacity: 1; transform: translateY(0); }
+    }
+</style>
+
+<div class="patient-container">
+    <div style="margin-bottom: 30px;">
+        <h1 style="font-size: 2.2rem; margin: 0;">Welcome back, <span style="color: var(--ocean-primary);">{{ name }}</span></h1>
+        <p style="color: rgba(255,255,255,0.4); margin-top: 5px;">Your digital health record is synchronized and up to date.</p>
+    </div>
+
+    <div class="stats-row">
+        <div class="stat-pill">
+            <div class="icon-box"><i class="fas fa-file-medical"></i></div>
+            <div class="stat-info">
+                <h4>{{ report_count }}</h4>
+                <span>Data</span>
+            </div>
+        </div>
+        <div class="stat-pill">
+            <div class="icon-box"><i class="fas fa-clipboard-list"></i></div>
+            <div class="stat-info">
+                <h4>{{ query_count }}</h4>
+                <span>Queries Logged</span>
+            </div>
+        </div>
+        <div class="stat-pill">
+            <div class="icon-box"><i class="fas fa-pills"></i></div>
+            <div class="stat-info">
+                <h4>{{ presc_count }}</h4>
+                <span>Prescriptions</span>
+            </div>
+        </div>
+    </div>
+
+    <div class="dashboard-grid">
+        <div class="stat-card">
+            <h3 style="font-size: 0.8rem; text-transform: uppercase; color: rgba(255,255,255,0.4); margin-bottom: 15px;">Current Status</h3>
+            <div class="status-active">
+                <div class="pulse"></div>
+                Under Observation
+            </div>
+            <i class="fas fa-heartbeat card-icon"></i>
+        </div>
+      
+
+    </div>
+</div>
+{% endblock %}

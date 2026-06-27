@@ -1,0 +1,165 @@
+<style>
+    /* --- Floating Chat Button --- */
+    #chat-circle {
+        position: fixed;
+        bottom: 30px;
+        right: 30px;
+        width: 60px;
+        height: 60px;
+        background: linear-gradient(135deg, #00b894, #00cec9); /* Match Layout Teal */
+        box-shadow: 0 10px 25px rgba(0, 184, 148, 0.3);
+        border-radius: 50%;
+        color: white;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 24px;
+        cursor: pointer;
+        
+        transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        z-index: 1000;
+        border: 2px solid rgba(255, 255, 255, 0.2);
+    }
+
+    #chat-circle:hover {
+        transform: scale(1.1) rotate(10deg);
+        background: linear-gradient(135deg, #11998e, #1d976c);
+    }
+
+    /* --- Chat Window --- */
+    .chat-box {
+        display: none; /* Toggle this with JS */
+        position: fixed;
+        bottom: 100px;
+        right: 30px;
+        width: 350px;
+        height: 450px;
+        background: rgba(255, 255, 255, 0.9);
+        backdrop-filter: blur(15px);
+        border-radius: 20px;
+        box-shadow: 0 15px 40px rgba(0,0,0,0.2);
+        flex-direction: column;
+        overflow: hidden;
+        border: 1px solid rgba(255, 255, 255, 0.5);
+        z-index: 1000;
+    }
+
+    .chat-box-header {
+        background: #00b894;
+        padding: 15px;
+        color: white;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        font-weight: bold;
+    }
+
+    .chat-box-body {
+        flex: 1;
+        padding: 15px;
+        overflow-y: auto;
+        background: rgba(240, 244, 243, 0.5);
+    }
+
+    .chat-input-area {
+        padding: 15px;
+        border-top: 1px solid #eee;
+        display: flex;
+        gap: 10px;
+    }
+
+    .chat-input-area input {
+        flex: 1;
+        padding: 10px;
+        border: 1px solid #ddd;
+        border-radius: 10px;
+        outline: none;
+    }
+
+    .chat-submit {
+        background: #0984e3;
+        border: none;
+        color: white;
+        padding: 8px 15px;
+        border-radius: 10px;
+        cursor: pointer;
+    }
+
+    /* Message Bubbles */
+    .msg { margin-bottom: 10px; padding: 10px; border-radius: 10px; max-width: 80%; }
+    .user-msg { background: #0984e3; color: white; align-self: flex-end; margin-left: auto; }
+    .bot-msg { background: #eee; color: #333; align-self: flex-start; }
+</style>
+
+<div id="chat-circle">
+    <i class="fas fa-comment-medical"></i>
+</div>
+
+<div class="chat-box" id="chat-window">
+    <div class="chat-box-header">
+        <span>Health Assistant</span>
+        <span id="chat-close" style="cursor:pointer;">&times;</span>
+    </div>
+    <div class="chat-box-body" id="chat-body">
+        <div class="msg bot-msg">Hello! How can I help you with your health details today?</div>
+    </div>
+    <div class="chat-input-area">
+        <input type="text" id="chat-input" placeholder="Type a message...">
+        <button class="chat-submit" onclick="sendMessage()"><i class="fas fa-paper-plane"></i></button>
+    </div>
+</div>
+
+<script>
+    const circle = document.getElementById('chat-circle');
+    const windowBox = document.getElementById('chat-window');
+    const closeBtn = document.getElementById('chat-close');
+
+    circle.onclick = () => {
+        windowBox.style.display = 'flex';
+        circle.style.display = 'none';
+    };
+
+    closeBtn.onclick = () => {
+        windowBox.style.display = 'none';
+        circle.style.display = 'flex';
+    };
+
+   function sendMessage() {
+    const input = document.getElementById('chat-input');
+    if (input.value.trim() === "") return;
+
+    const body = document.getElementById('chat-body');
+    const userText = input.value;
+
+    body.innerHTML += `<div class="msg user-msg">${userText}</div>`;
+    input.value = "";
+    body.scrollTop = body.scrollHeight;
+
+    // Show temporary loading message
+    const loadingMsg = document.createElement("div");
+    loadingMsg.className = "msg bot-msg";
+    loadingMsg.innerText = "Thinking...";
+    body.appendChild(loadingMsg);
+    body.scrollTop = body.scrollHeight;
+
+    // 🔥 ACTUAL API CALL
+    fetch('/chat', {
+        method: 'POST',
+        headers: {
+            'Content-Type': 'application/json'
+        },
+        body: JSON.stringify({ message: userText })
+    })
+    .then(res => res.json())
+    .then(data => {
+        loadingMsg.remove(); // remove "Thinking..."
+        body.innerHTML += `<div class="msg bot-msg">${data.reply}</div>`;
+        body.scrollTop = body.scrollHeight;
+    })
+    .catch(err => {
+        loadingMsg.remove();
+        body.innerHTML += `<div class="msg bot-msg">Error connecting to server.</div>`;
+        console.error(err);
+    });
+}
+</script>

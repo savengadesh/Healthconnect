@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HealthConnect | Secure Medical Portal</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        :root {
+            --primary: #00f2fe;    /* Electric Cyan */
+            --accent: #4facfe;     /* Deep Blue */
+            --success: #00ff88;    /* Mint Green */
+            --bg-dark: #0b0e14;    /* Obsidian */
+            --glass: rgba(255, 255, 255, 0.03);
+            --border: rgba(255, 255, 255, 0.08);
+        }
+
+        body {
+            margin: 0;
+            font-family: 'Inter', sans-serif;
+            background-color: var(--bg-dark);
+            color: #e2e8f0;
+            overflow-x: hidden;
+        }
+
+        /* --- Modern Navbar --- */
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 5%;
+            background: rgba(11, 14, 20, 0.8);
+            backdrop-filter: blur(15px);
+            position: fixed;
+            top: 0; width: 90%; z-index: 1000;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .logo h2 { font-weight: 800; letter-spacing: -1px; margin: 0; }
+        .logo span { color: var(--success); }
+
+        .nav-links a {
+            text-decoration: none;
+            color: rgba(255,255,255,0.7);
+            margin-left: 25px;
+            font-size: 0.9rem;
+            font-weight: 500;
+            transition: 0.3s;
+        }
+
+        .nav-links a:hover { color: var(--success); }
+
+        .btn-glow {
+            background: var(--success);
+            color: #0b0e14 !important;
+            padding: 10px 22px;
+            border-radius: 12px;
+            box-shadow: 0 0 15px rgba(0, 255, 136, 0.2);
+        }
+
+        /* --- Hero Section --- */
+        .hero {
+            padding: 180px 5% 100px;
+            text-align: center;
+            background: radial-gradient(circle at 50% 30%, rgba(0, 255, 136, 0.05), transparent 60%);
+        }
+
+        .hero h1 { font-size: 4rem; font-weight: 900; margin: 0; line-height: 1.1; }
+        .hero p { color: rgba(255,255,255,0.5); font-size: 1.25rem; margin-top: 20px; max-width: 800px; margin-inline: auto; }
+
+        /* --- Features Section --- */
+        .feature-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 25px;
+            padding: 50px 5%;
+        }
+
+        .card {
+            background: var(--glass);
+            border: 1px solid var(--border);
+            padding: 40px;
+            border-radius: 30px;
+            transition: 0.3s;
+        }
+
+        .card:hover { border-color: var(--success); transform: translateY(-5px); }
+        .card i { font-size: 2rem; color: var(--success); margin-bottom: 20px; }
+
+        /* --- Dynamic Feedback Marquee --- */
+        .feedback-container {
+            padding: 100px 0;
+            background: rgba(0, 255, 136, 0.02);
+            border-block: 1px solid var(--border);
+            overflow: hidden;
+            position: relative;
+        }
+
+        .section-tag {
+            text-align: center;
+            font-size: 0.75rem;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 3px;
+            color: var(--success);
+            margin-bottom: 40px;
+            display: block;
+        }
+
+        .marquee-track {
+            display: flex;
+            width: max-content;
+            animation: scroll 40s linear infinite;
+        }
+
+        .marquee-track:hover { animation-play-state: paused; }
+
+        .feedback-pill {
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid var(--border);
+            padding: 15px 30px;
+            margin-right: 30px;
+            border-radius: 20px;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            backdrop-filter: blur(5px);
+        }
+
+        .feedback-pill strong { color: var(--success); font-size: 0.9rem; }
+        .feedback-pill span { color: rgba(255,255,255,0.6); font-size: 0.85rem; }
+        .feedback-pill small { color: rgba(255,255,255,0.3); font-size: 0.7rem; }
+
+        @keyframes scroll {
+            0% { transform: translateX(0); }
+            100% { transform: translateX(-50%); }
+        }
+
+        /* --- Footer --- */
+        footer {
+            padding: 80px 5% 40px;
+            border-top: 1px solid var(--border);
+            text-align: center;
+        }
+
+        .footer-logo { font-size: 1.2rem; font-weight: 700; margin-bottom: 20px; display: block; }
+        .copyright { font-size: 0.8rem; color: rgba(255,255,255,0.3); }
+
+        @media (max-width: 768px) {
+            .hero h1 { font-size: 2.5rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <nav>
+        <div class="logo"><h2>Health<span>Connect</span></h2></div>
+        <div class="nav-links">
+            <a href="{{ url_for('login') }}">Login</a>
+            <a href="{{ url_for('register') }}" class="btn-glow">Access Portal</a>
+        </div>
+    </nav>
+
+    <header class="hero">
+        <h1>Digital Precision. <br> <span style="color: var(--success)">Absolute Security.</span></h1>
+        <p>A unified diagnostic ecosystem bridging the gap between clinical results and patient care.</p>
+    </header>
+
+    <section class="feature-grid">
+        <div class="card">
+            <i class="fas fa-fingerprint"></i>
+            <h3>Secure DID</h3>
+            <p>Identity verification through decentralized protocols for patient privacy.</p>
+        </div>
+        <div class="card">
+            <i class="fas fa-file-medical-alt"></i>
+            <h3>Live Reporting</h3>
+            <p>Laboratory results transmitted directly to authorized clinical terminals.</p>
+        </div>
+        <div class="card">
+            <i class="fas fa-network-wired"></i>
+            <h3>Unified Network</h3>
+            <p>A seamless interface for Patients, Doctors, and Laboratory Assistants.</p>
+        </div>
+    </section>
+
+    <section class="feedback-container">
+        <span class="section-tag">System Transparency & Patient Queries</span>
+        
+        <div class="marquee-track">
+            {% for query in patient_queries %}
+            <div class="feedback-pill">
+                <i class="fas fa-envelope-open-text" style="color: var(--success)"></i>
+                <div>
+                    <strong>{{ query.subject }}</strong>: 
+                    <span>"{{ query.message }}"</span>
+                    <br>
+                    <small>Received on: {{ query.created_at.strftime('%Y-%m-%d') if query.created_at else 'Recent' }}</small>
+                </div>
+            </div>
+            {% endfor %}
+
+           
+        </div>
+    </section>
+
+    <footer>
+        <span class="footer-logo">Health<span>Connect</span></span>
+        <p class="copyright">&copy; 2026 HealthConnect. Encrypted Diagnostic Framework. Coimbatore Terminal.</p>
+    </footer>
+
+</body>
+</html>

@@ -1,0 +1,147 @@
+{% extends 'doctor_layout.html' %}
+
+{% block content %}
+<style>
+    .view-header {
+        margin-bottom: 35px;
+    }
+
+    .view-header h2 {
+        color: white;
+        font-size: 1.8rem;
+        display: flex;
+        align-items: center;
+        gap: 15px;
+    }
+
+    .view-header h2 i {
+        color: var(--primary);
+    }
+
+    .view-header p {
+        color: rgba(255, 255, 255, 0.5);
+        margin-top: 8px;
+    }
+
+    /* Grid System */
+    .lab-personnel-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+        gap: 25px;
+    }
+
+    .lab-card {
+        background: rgba(255, 255, 255, 0.03);
+        border: 1px solid var(--border);
+        border-radius: 20px;
+        padding: 25px;
+        display: flex;
+        align-items: center;
+        gap: 20px;
+        transition: all 0.3s ease;
+        position: relative;
+        overflow: hidden;
+    }
+
+    .lab-card:hover {
+        background: rgba(255, 255, 255, 0.06);
+        border-color: var(--accent);
+        transform: translateX(10px); /* Slide effect for directory feel */
+    }
+
+    /* Technical Avatar */
+    .lab-avatar {
+        width: 65px;
+        height: 65px;
+        background: rgba(230, 126, 34, 0.1); /* Amber tint */
+        color: var(--accent);
+        border: 1px solid rgba(230, 126, 34, 0.2);
+        border-radius: 15px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 1.5rem;
+        flex-shrink: 0;
+    }
+
+    .lab-card:hover .lab-avatar {
+        background: var(--accent);
+        color: white;
+        box-shadow: 0 0 15px rgba(230, 126, 34, 0.4);
+    }
+
+    /* Info Area */
+    .lab-info h3 {
+        color: white;
+        margin: 0 0 5px 0;
+        font-size: 1.15rem;
+        letter-spacing: 0.5px;
+    }
+
+    .role-tag {
+        display: inline-block;
+        font-size: 0.7rem;
+        font-weight: 800;
+        text-transform: uppercase;
+        letter-spacing: 1px;
+        padding: 4px 10px;
+        background: rgba(255, 255, 255, 0.05);
+        color: var(--primary);
+        border-radius: 6px;
+        border: 1px solid rgba(241, 196, 15, 0.2);
+    }
+
+    /* Status Indicator Dot */
+    .lab-card::after {
+        content: '';
+        position: absolute;
+        right: 25px;
+        width: 8px;
+        height: 8px;
+        background: #2ecc71; /* Online/Active status */
+        border-radius: 50%;
+        box-shadow: 0 0 10px #2ecc71;
+    }
+
+    /* Empty State */
+    .empty-state {
+        grid-column: 1 / -1;
+        text-align: center;
+        padding: 60px;
+        color: rgba(255, 255, 255, 0.3);
+        border: 2px dashed rgba(255, 255, 255, 0.1);
+        border-radius: 20px;
+    }
+
+    .empty-state i {
+        font-size: 3rem;
+        margin-bottom: 15px;
+        display: block;
+        opacity: 0.5;
+    }
+</style>
+
+<div class="view-header">
+    <h2><i class="fas fa-microscope"></i> Lab Network</h2>
+    <p>Coordinate with authorized laboratory personnel for test scheduling and report verification.</p>
+</div>
+
+<div class="lab-personnel-grid">
+    {% for lab in assistants %}
+    <div class="glass-card lab-card">
+        <div class="lab-avatar">
+            <i class="fas fa-user-shield"></i>
+        </div>
+        <div class="lab-info">
+            <h3>{{ lab.username }}</h3>
+            <span class="role-tag">Certified Lab Assistant</span>
+        </div>
+    </div>
+    {% else %}
+    <div class="glass-card empty-state">
+        <i class="fas fa-network-wired"></i>
+        <p>No lab assistants found in the clinic network.</p>
+    </div>
+    {% endfor %}
+</div>
+{% endblock %}
